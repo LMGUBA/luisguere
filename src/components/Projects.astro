@@ -6,6 +6,32 @@
 	<div class="container">
 		<h2 class="section-title animate-on-scroll">Proyectos</h2>
 		<div class="projects-grid">
+			<!-- QR Generator Project -->
+			<a
+				href="https://qrgenerator.up.railway.app"
+				target="_blank"
+				class="project-card"
+			>
+				<div class="project-image">
+					<img src="/qrgenerator.svg" alt="QR Generator" />
+				</div>
+				<div class="project-content">
+					<h3>QR Generator</h3>
+					<p>
+						Generador de códigos QR personalizados con el logo de tu
+						empresa o marca personal. Crea QR únicos y profesionales
+						para tu negocio.
+					</p>
+					<div class="project-tech">
+						<span class="tech-tag">Flask</span>
+						<span class="tech-tag">HTML</span>
+						<span class="tech-tag">TailwindCSS</span>
+						<span class="tech-tag">JavaScript</span>
+					</div>
+				</div>
+			</a>
+
+			<!-- App de Música Project -->
 			<a
 				href="https://music-free.up.railway.app"
 				target="_blank"
@@ -56,7 +82,7 @@
 
 	.projects-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(320px, 380px));
+		grid-template-columns: repeat(auto-fit, minmax(400px, 550px));
 		justify-content: center;
 		gap: 3rem;
 	}
@@ -83,12 +109,12 @@
 	}
 
 	.project-image {
-		height: 280px; /* Increased height */
+		height: 420px; /* Much larger image */
 		background: #fbfbfd; /* Apple-like very light gray */
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 0; /* No padding for edge-to-edge */
+		padding: 2rem; /* Add padding for better presentation */
 		border-bottom: 1px solid var(--glass-border);
 		overflow: hidden;
 	}
