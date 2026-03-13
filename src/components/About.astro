@@ -69,11 +69,18 @@
 			>
 		</div>
 		<div class="pdf-container">
-			<img
-				src="/senati.png"
-				alt="Certificado SENATI"
-				class="certificate-image"
-			/>
+			<iframe
+				src="/senati.pdf"
+				class="certificate-frame"
+				title="Certificado SENATI"
+				loading="lazy"
+			></iframe>
+			<div class="certificate-fallback">
+				<p>Tu navegador no muestra el PDF directamente.</p>
+				<a href="/senati.pdf" target="_blank" rel="noopener" class="pdf-link">
+					📄 Abrir Certificado PDF
+				</a>
+			</div>
 		</div>
 	</div>
 </div>
@@ -225,22 +232,25 @@
 		top: 0;
 		width: 100%;
 		height: 100%;
-		background-color: rgba(0, 0, 0, 0.5);
+		background-color: rgba(0, 0, 0, 0.75);
+		-webkit-backdrop-filter: blur(5px);
 		backdrop-filter: blur(5px);
 	}
 
 	.modal-content {
 		position: relative;
 		margin: 3% auto;
-		width: fit-content;
-		max-width: 90%;
-		max-height: 85%;
+		width: 90%;
+		max-width: 860px;
+		max-height: 90dvh;
+		max-height: 90vh;
 		background: var(--bg-color);
 		border: 1px solid var(--glass-border);
 		border-radius: 0; /* Sharp corners */
 		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
 		display: flex;
 		flex-direction: column;
+		overflow: hidden;
 	}
 
 	.modal-header {
@@ -286,22 +296,62 @@
 	}
 
 	.pdf-container {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 2rem;
-		min-height: 400px;
+		flex: 1;
+		overflow: hidden;
+		position: relative;
+		height: 65dvh;
+		height: 65vh;
 		background: var(--bg-color);
 	}
 
-	.certificate-image {
-		max-width: 100%;
-		max-height: 70vh;
-		width: auto;
-		height: auto;
-		object-fit: contain;
-		border-radius: 0;
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+	.certificate-frame {
+		width: 100%;
+		height: 100%;
+		border: none;
+		display: block;
+	}
+
+	.certificate-fallback {
+		display: none;
+	}
+
+	/* En móvil, iOS Safari no muestra PDFs en iframe — mostrar link directo */
+	@media (max-width: 768px) {
+		.certificate-frame {
+			display: none;
+		}
+
+		.certificate-fallback {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 1.5rem;
+			padding: 2rem;
+			height: 100%;
+			text-align: center;
+			color: var(--text-secondary);
+		}
+
+		.pdf-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0.9rem 2rem;
+			background: var(--text-primary);
+			color: var(--bg-color);
+			text-decoration: none;
+			font-family: var(--font-main);
+			font-weight: 500;
+			font-size: 1rem;
+			border: 1px solid var(--text-primary);
+			transition: all 0.3s ease;
+		}
+
+		.pdf-link:hover {
+			background: transparent;
+			color: var(--text-primary);
+		}
 	}
 
 	@media (max-width: 768px) {
@@ -329,7 +379,7 @@
 		.modal-content {
 			width: 95%;
 			max-width: 95%;
-			margin: 5% auto;
+			margin: 3% auto;
 		}
 	}
 </style>
