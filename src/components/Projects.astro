@@ -6,52 +6,39 @@
 	<div class="container">
 		<h2 class="section-title animate-on-scroll">Proyectos</h2>
 		<div class="projects-grid">
-			<!-- QR Generator Project -->
+			<!-- Mixtura Cevichería Restaurant -->
 			<a
-				href="https://qrgenerator.up.railway.app"
+				href="https://cevicheriarestaurantmixtura.vercel.app"
 				target="_blank"
+				rel="noopener"
 				class="project-card"
 			>
 				<div class="project-image">
-					<img src="/qrgenerator.svg" alt="QR Generator" />
+					<img
+						src="/proyectos/mixtura-1400.webp"
+						srcset="/proyectos/mixtura-800.webp 800w, /proyectos/mixtura-1400.webp 1400w"
+						sizes="(max-width: 768px) 90vw, 550px"
+						width="1400"
+						height="808"
+						alt="Sitio web de Mixtura Cevichería Restaurant en Pucallpa visto en una laptop"
+						loading="lazy"
+						decoding="async"
+					/>
 				</div>
 				<div class="project-content">
-					<h3>QR Generator</h3>
+					<h3>Mixtura Cevichería Restaurant</h3>
 					<p>
-						Generador de códigos QR personalizados con el logo de tu
-						empresa o marca personal. Crea QR únicos y profesionales
-						para tu negocio.
+						Sitio web para una cevichería en Pucallpa desarrollado
+						con Astro: carta, galería, servicios y reservas, con
+						diseño responsivo y rápido. Incluye un chatbot
+						construido con n8n que atiende a los clientes y
+						responde sus consultas automáticamente.
 					</p>
 					<div class="project-tech">
-						<span class="tech-tag">Flask</span>
-						<span class="tech-tag">HTML</span>
-						<span class="tech-tag">TailwindCSS</span>
-						<span class="tech-tag">JavaScript</span>
-					</div>
-				</div>
-			</a>
-
-			<!-- App de Música Project -->
-			<a
-				href="https://music-free.up.railway.app"
-				target="_blank"
-				class="project-card"
-			>
-				<div class="project-image">
-					<img src="/music.svg" alt="App de Música" />
-				</div>
-				<div class="project-content">
-					<h3>App de Música</h3>
-					<p>
-						Aplicación web de música desarrollada con Python
-						FastAPI, HTML, CSS y TailwindCSS. Interfaz moderna y
-						responsiva para gestión de música.
-					</p>
-					<div class="project-tech">
-						<span class="tech-tag">Python</span>
-						<span class="tech-tag">FastAPI</span>
-						<span class="tech-tag">HTML/CSS</span>
-						<span class="tech-tag">TailwindCSS</span>
+						<span class="tech-tag">Astro</span>
+						<span class="tech-tag">n8n</span>
+						<span class="tech-tag">Chatbot</span>
+						<span class="tech-tag">Vercel</span>
 					</div>
 				</div>
 			</a>
@@ -210,6 +197,15 @@
 
 		.project-content {
 			padding: 2rem;
+		}
+
+		.project-image {
+			height: auto;
+			padding: 1.5rem 1rem;
+		}
+
+		.project-image img {
+			height: auto;
 		}
 	}
 </style>
