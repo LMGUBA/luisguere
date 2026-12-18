@@ -12,6 +12,8 @@
 			class="mobile-menu-btn"
 			onclick="toggleMenu()"
 			aria-label="Menu"
+			aria-controls="navOverlay"
+			aria-expanded="false"
 		>
 			<span class="line top"></span>
 			<span class="line bottom"></span>
@@ -44,6 +46,7 @@
 
 		navOverlay.classList.toggle("active");
 		btn.classList.toggle("active");
+		btn.setAttribute("aria-expanded", String(navOverlay.classList.contains("active")));
 
 		if (navOverlay.classList.contains("active")) {
 			body.style.overflow = "hidden";
@@ -59,8 +62,18 @@
 
 		navOverlay.classList.remove("active");
 		btn.classList.remove("active");
+		btn.setAttribute("aria-expanded", "false");
 		body.style.overflow = "";
 	}
+	document.addEventListener("keydown", event => {
+		if (event.key === "Escape" && document.querySelector(".nav-overlay.active")) {
+			closeMenu();
+			document.querySelector(".mobile-menu-btn").focus();
+		}
+	});
+	matchMedia("(max-width: 768px)").addEventListener("change", () => {
+		if (document.querySelector(".nav-overlay.active")) closeMenu();
+	});
 </script>
 
 <style>
@@ -155,7 +168,26 @@
 		transition: color 0.2s ease;
 	}
 
-	.nav-links a:hover {
+	.nav-links a {
+		position: relative;
+	}
+
+	.nav-links a::after {
+		content: "";
+		position: absolute;
+		inset: auto 0 -0.35rem;
+		height: 1px;
+		background: currentColor;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 280ms var(--ease-out);
+	}
+
+	.nav-links a:is(:hover, :focus-visible)::after {
+		transform: scaleX(1);
+	}
+
+	.nav-links a:is(:hover, :focus-visible) {
 		color: var(--text-primary);
 	}
 
@@ -170,6 +202,9 @@
 			left: 0;
 			width: 100%;
 			height: 100vh;
+			height: 100dvh;
+			padding: 5rem 0 2rem;
+			overflow-y: auto;
 			background: rgba(255, 255, 255, 0.95);
 			backdrop-filter: blur(20px);
 			-webkit-backdrop-filter: blur(20px);
@@ -196,8 +231,9 @@
 		.nav-links {
 			flex-direction: column;
 			align-items: center;
-			gap: 2.5rem;
-			transform: translateY(20px);
+			gap: clamp(0.75rem, 4vh, 2.5rem);
+			margin-block: auto;
+			transform: translateY(12px);
 			transition: transform 0.4s cubic-bezier(0.4, 0.01, 0.165, 0.99);
 		}
 

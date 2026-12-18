@@ -19,11 +19,11 @@ const { title } = Astro.props;
 		</title>
 		<meta
 			name="description"
-			content="Luis Miguel Guere Balvín - Ingeniero de Software especializado en Inteligencia Artificial en Huancayo, Pucallpa y Perú. Desarrollo de soluciones tecnológicas innovadoras con IA, Machine Learning y desarrollo web. Experto en ingeniería de software, Internet de las Cosas (IoT) y ciencias ambientales."
+			content="Luis Miguel Guere Balvín - Ingeniero de Software especializado en Inteligencia Artificial en Huancayo, Pucallpa y Perú. Desarrollo de soluciones tecnológicas innovadoras con IA y desarrollo web. Experto en ingeniería de software, Internet de las Cosas (IoT) y ciencias ambientales."
 		/>
 		<meta
 			name="keywords"
-			content="ingeniero de software, inteligencia artificial, Huancayo, Pucallpa, Perú, IA, machine learning, desarrollo web, desarrollador, software engineer, AI engineer, SENATI, Universidad Continental, ingeniería de sistemas e informática, Internet de las Cosas, IoT, ciencias ambientales, developer Peru, ingeniero software Peru, desarrollador IA Peru, software Huancayo, IA Pucallpa, tecnología Peru, programador Peru, Luis Guere, Luis Miguel Guere Balvín"
+			content="ingeniero de software, inteligencia artificial, Huancayo, Pucallpa, Perú, IA, desarrollo web, desarrollador, software engineer, AI engineer, SENATI, Universidad Continental, ingeniería de sistemas e informática, Internet de las Cosas, IoT, ciencias ambientales, developer Peru, ingeniero software Peru, desarrollador IA Peru, software Huancayo, IA Pucallpa, tecnología Peru, programador Peru, Luis Guere, Luis Miguel Guere Balvín"
 		/>
 		<meta name="author" content="Luis Miguel Guere Balvín" />
 		<meta name="robots" content="index, follow" />
@@ -122,7 +122,6 @@ const { title } = Astro.props;
 				],
 				"knowsAbout": [
 					"Inteligencia Artificial",
-					"Machine Learning",
 					"Ingeniería de Software",
 					"Desarrollo Web",
 					"Internet de las Cosas (IoT)",
@@ -237,44 +236,59 @@ const { title } = Astro.props;
 		transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
-	.glass:hover {
+	.glass:not(.header):hover {
 		border-color: var(--text-primary);
 		transform: translateY(-2px);
 		box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
 	}
 
-	/* Enhanced Animations */
-	.fade-in {
-		opacity: 0;
-		transform: translateY(30px) scale(0.98);
-		animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+	:root {
+		--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
-	@keyframes fadeInUp {
-		to {
-			opacity: 1;
-			transform: translateY(0) scale(1);
+	:focus-visible {
+		outline: 2px solid var(--text-primary);
+		outline-offset: 4px;
+	}
+
+	section {
+		scroll-margin-top: 1.5rem;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.enter, .hero-content > :not(.hero-image), .certificate-modal[open] .certificate-image {
+			animation: arrive 540ms var(--ease-out) var(--delay, 0ms) backwards;
+		}
+
+		.section-title, .tech-item { --rise: 8px; }
+		.hero-subtitle { --delay: 55ms; }
+		.hero-description { --delay: 105ms; }
+		.hero-actions { --delay: 155ms; }
+
+		@keyframes arrive {
+			from { opacity: 0.55; translate: 0 var(--rise, 16px); }
+			to { opacity: 1; translate: 0 0; }
+		}
+
+		main :is(.apple-button, .submit-btn, .social-link, .project-card, .service-card, .tech-item) {
+			transition: transform 360ms var(--ease-out), box-shadow 280ms ease,
+				background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+		}
+
+		main :is(.apple-button, .submit-btn, .social-link, .project-card):active {
+			transform: scale(0.985);
 		}
 	}
 
-	/* Staggered animation delays */
-	.fade-in:nth-child(1) {
-		animation-delay: 0.1s;
-	}
-	.fade-in:nth-child(2) {
-		animation-delay: 0.2s;
-	}
-	.fade-in:nth-child(3) {
-		animation-delay: 0.3s;
-	}
-	.fade-in:nth-child(4) {
-		animation-delay: 0.4s;
-	}
-	.fade-in:nth-child(5) {
-		animation-delay: 0.5s;
-	}
-	.fade-in:nth-child(6) {
-		animation-delay: 0.6s;
+	@media (prefers-reduced-motion: reduce) {
+		*, *::before, *::after {
+			scroll-behavior: auto !important;
+			animation: none !important;
+			transition: none !important;
+		}
+		main *:hover, .nav-overlay .nav-links {
+			transform: none !important;
+		}
 	}
 
 	/* Typography Utilities */

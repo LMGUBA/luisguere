@@ -23,8 +23,8 @@
 			Especialista en Ingeniería de Software con Inteligencia Artificial
 		</h2>
 		<p class="hero-description">
-			Desarrollando soluciones tecnológicas innovadoras con IA y Machine
-			Learning en Huancayo, Pucallpa y todo el Perú. Explorando la
+			Desarrollando soluciones tecnológicas innovadoras con IA
+			en Huancayo, Pucallpa y todo el Perú. Explorando la
 			intersección entre inteligencia artificial, desarrollo de software e
 			Internet de las Cosas (IoT).
 		</p>
@@ -37,6 +37,7 @@
 <style>
 	.hero {
 		min-height: 100vh;
+		min-height: 100svh;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -61,6 +62,7 @@
 	}
 
 	.image-frame {
+		transition: transform 320ms var(--ease-out);
 		position: relative;
 		width: 200px;
 		height: 200px;
@@ -97,6 +99,7 @@
 	}
 
 	.hero-subtitle {
+		text-wrap: balance;
 		font-family: var(--font-main);
 		font-size: 1.5rem;
 		font-weight: 400;
@@ -109,6 +112,7 @@
 	}
 
 	.hero-description {
+		text-wrap: pretty;
 		font-size: 1.1rem;
 		color: var(--text-secondary);
 		line-height: 1.6;
