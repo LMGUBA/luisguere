@@ -1,48 +1,34 @@
-// Keep the portrait in its frame. Only load Three.js math on pointer interaction.
 const portrait = document.querySelector('.hero-image');
-const interactive = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-if (portrait) {
-  const frame = portrait.querySelector('.image-frame');
-  let rotation, yaw, pending, bounds;
-  let loading = false;
-  let x = 0, y = 0;
+if (portrait && !reduced.matches && !navigator.connection?.saveData) {
+  const photo = portrait.querySelector('.profile-img');
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  const gl = canvas.getContext('webgl2', { alpha: true, powerPreference: 'low-power' });
 
-  function draw() {
-    pending = undefined;
-    rotation.makeRotationX(-y * 0.09).multiply(yaw.makeRotationY(x * 0.09));
-    frame.style.transform = `perspective(650px) matrix3d(${rotation.elements.join(',')})`;
+  if (gl) {
+    let dispose;
+    const fallback = () => {
+      clearTimeout(timeout);
+      photo.style.removeProperty('opacity');
+      canvas.remove();
+      dispose?.();
+      dispose = undefined;
+    };
+    // Never wait indefinitely for the optional renderer on slow connections.
+    const timeout = setTimeout(fallback, 1500);
+    photo.style.opacity = '0';
+    portrait.append(canvas);
+    canvas.addEventListener('webglcontextlost', fallback, { once: true });
+    reduced.addEventListener('change', fallback, { once: true });
+
+    Promise.all([import('./portrait-particles.js'), photo.decode()])
+      .then(([{ animatePortrait }]) => {
+        if (!canvas.isConnected) return;
+        dispose = animatePortrait(portrait, photo, canvas, gl);
+        clearTimeout(timeout);
+      })
+      .catch(fallback);
   }
-
-  function reset() {
-    cancelAnimationFrame(pending);
-    pending = bounds = undefined;
-    frame.style.removeProperty('transform');
-  }
-
-  portrait.addEventListener('pointermove', async event => {
-    if (!interactive.matches || event.pointerType === 'touch') return;
-    bounds ??= portrait.getBoundingClientRect();
-    x = (event.clientX - bounds.left) / bounds.width * 2 - 1;
-    y = (event.clientY - bounds.top) / bounds.height * 2 - 1;
-    if (!rotation) {
-      if (loading) return;
-      loading = true;
-      try {
-        const { Matrix4 } = await import('three/src/math/Matrix4.js');
-        rotation = new Matrix4();
-        yaw = new Matrix4();
-      } catch {
-        // The native color and zoom hover still work if the chunk is offline.
-        return;
-      }
-    }
-    if (bounds && !pending) pending = requestAnimationFrame(draw);
-  });
-
-  portrait.addEventListener('pointerleave', reset);
-  portrait.addEventListener('pointercancel', reset);
-  interactive.addEventListener('change', reset);
-  window.addEventListener('scroll', () => { if (bounds) reset(); }, { passive: true });
-  window.addEventListener('resize', reset);
 }

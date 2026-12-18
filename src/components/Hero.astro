@@ -59,10 +59,11 @@
 		margin-bottom: 2.5rem;
 		position: relative;
 		display: inline-block;
+		filter: grayscale(100%);
+		transition: filter 0.5s ease;
 	}
 
 	.image-frame {
-		transition: transform 320ms var(--ease-out);
 		position: relative;
 		width: 200px;
 		height: 200px;
@@ -77,15 +78,20 @@
 		height: 100%;
 		object-fit: cover;
 		border-radius: 50%; /* Circular profile image */
-		filter: grayscale(100%); /* Black and white aesthetic for image */
-		transition:
-			filter 0.5s ease,
-			transform 0.5s ease;
 	}
 
-	.profile-img:hover {
-		filter: grayscale(0%); /* Reveal color on hover */
-		transform: scale(1.05);
+	.hero-image :global(canvas) {
+		position: absolute;
+		inset: -35%;
+		width: 170%;
+		height: 170%;
+		pointer-events: none;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.hero-image:hover {
+			filter: grayscale(0%);
+		}
 	}
 
 	.hero-title {
